@@ -38,7 +38,9 @@ Use a **single macOS desktop** (Mission Control) and switch only with AeroSpace 
 | `8` | Spotify / Apple Music |
 | `P` | Presentation: a dedicated Zen window, placed on the first external monitor |
 
-Finder, System Settings, Calculator, Preview, Activity Monitor, Archive Utility, Passwords, FaceTime, AnyDesk, GlobalProtect, Picture-in-Picture and **any app without a rule** open floating in the current workspace.
+With two displays, `1`, `4` and `8` live on the Mac's built-in display and the rest on the main one.
+
+Finder, System Settings, Calculator, Preview, Activity Monitor, Archive Utility, Passwords, FaceTime, AnyDesk, GlobalProtect, Picture-in-Picture, Little Zen (links opened from other apps, via `little-zen.sh`) and **any app without a rule** open floating in the current workspace.
 
 #### Shortcuts
 
@@ -55,6 +57,7 @@ Finder, System Settings, Calculator, Preview, Activity Monitor, Archive Utility,
 | `alt-f`, `ctrl-alt-enter` | Fullscreen (maximize) |
 | `ctrl-alt-left` / `ctrl-alt-right` | Left / right half (tiles floating windows first) |
 | `ctrl-alt-p` | Go to `P` and open a new Zen window there |
+| `alt-o` / `alt-shift-o` / `ctrl-alt-o` | Focus / move window / move workspace to the other monitor |
 | `alt-shift-;` | Reload config |
 
 Open or jump to an app with `ctrl-alt-<key>`:

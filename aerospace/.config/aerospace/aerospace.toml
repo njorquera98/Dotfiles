@@ -11,6 +11,11 @@ default-root-container-layout = 'tiles'
 default-root-container-orientation = 'auto'
 key-mapping.preset = 'qwerty'
 
+# Guarda el ultimo cambio de workspace (lo usa little-zen.sh)
+exec-on-workspace-change = ['/bin/bash', '-c',
+  'echo "$(date +%s) $AEROSPACE_PREV_WORKSPACE $AEROSPACE_FOCUSED_WORKSPACE" > "$HOME/.cache/aerospace-last-ws"'
+]
+
 # El mouse salta al centro del monitor enfocado al cambiar de monitor
 on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 
@@ -29,6 +34,11 @@ outer.right = 8
 # ---------------------------------------------------------------
 [workspace-to-monitor-force-assignment]
 P = '^(?!built-in).*$'
+# Chats, Notion y musica en la pantalla del Mac cuando esta conectada.
+# Los workspaces fijados aqui no se pueden mover con ctrl-alt-o.
+1 = '^built-in'
+4 = '^built-in'
+8 = '^built-in'
 
 # ---------------------------------------------------------------
 # Escritorios fijos por app
@@ -39,6 +49,12 @@ P = '^(?!built-in).*$'
 if.app-id = 'app.zen-browser.zen'
 if.workspace = 'P'
 run = 'move-node-to-workspace P'
+
+# Zen: "Little Zen" (links abiertos desde otras apps) flotante en el workspace actual
+[[on-window-detected]]
+if.app-id = 'app.zen-browser.zen'
+if.window-title-regex-substring = 'Little Zen'
+run = ['layout floating', 'exec-and-forget ~/.config/aerospace/little-zen.sh']
 
 # Zen/Firefox: Picture-in-Picture flotante en el workspace actual
 [[on-window-detected]]
@@ -216,6 +232,11 @@ ctrl-alt-e = 'exec-and-forget open -a Finder'
 
 # Presentacion: ir al workspace P y abrir una ventana nueva de Zen ahi
 ctrl-alt-p = ['workspace P', 'exec-and-forget /Applications/Zen.app/Contents/MacOS/zen --new-window about:blank']
+
+# Monitores (o = "otro" monitor)
+alt-o = 'focus-monitor --wrap-around next'
+alt-shift-o = 'move-node-to-monitor --wrap-around --focus-follows-window next'
+ctrl-alt-o = 'move-workspace-to-monitor --wrap-around next'
 
 # Volver al escritorio anterior
 alt-tab = 'workspace-back-and-forth'
